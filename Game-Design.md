@@ -86,9 +86,10 @@ There are three level of states in MECH.AI:
 
 An example of robot state: 
 
-```
+```GDScript
 State {
-    deploy, turn, waitturn, endturn, 
-    attack, skill, move, idle 
+    deploy, turn, waitturn, 
+    endturn, attack, skill, 
+    move, idle 
 }
 ```
