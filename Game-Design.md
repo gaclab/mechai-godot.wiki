@@ -10,7 +10,7 @@ TBD
 
 # Core Game Design 
 ## World 
-The world is made in a scene. The game space is a map with `n x n` sized grid. The grid is arranged rectangle pattern which contains cells. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile.
+The world is made in a scene. The game space is a map with `n x n` sized grid. The grid is arranged rectangle pattern which contains cells. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile. 
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/bff6fd82-37a5-4d59-af2b-21c5b892a4dc)
 
@@ -47,3 +47,13 @@ TBD
 TBD 
 
 # Gameplay 
+There is one game mode as for now, player vs player (PVP). The flow summary of game core loop is as follow: map selection, robot deployment, battle, match end. The objective of the game is to destroy all robots of opponent, and the whoever gets more remaining health point of the robots wins the battle. 
+
+1. Select Map: As for now, we only have two maps as default, one is map with all passable tiles, and the second is hand-tailored map with some obstacles on it. 
+2. Robot Deployment: The match is prepared with deploying each robot sequentially to the tiles for a team, and followed by another. The robots' placement may affect players' strategies. Basically, there are two main regions of team deployment area. see figure below as illustration. 
+
+![image](https://github.com/gaclab/mechai-godot/assets/7081534/2066199a-710b-4131-b6c6-afa4b80321d3)
+
+3. Battle: This is the main loop of the gameplay, where two teams are given a turn to play all of their robots as long as they have energies and play time. So, each player turn a player can play move and attack action for each robot, or just idle to regain energy. Player can choose robot and robots' action non-sequential order, as long as the 30s timer is not done. 
+
+4. End of Match: in the end of the match, the winner is announced and the robots' stats are shown to inform player of game play data. 
