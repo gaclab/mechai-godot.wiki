@@ -85,7 +85,10 @@ There are three level of states in MECH.AI:
 3. Robot States: states in a robot for core battle flow. 
 
 An example of robot state: 
-`State{
+
+```
+State {
     deploy, turn, waitturn, endturn, 
-    attack, skill, move, idle
-}` 
+    attack, skill, move, idle 
+}
+```
