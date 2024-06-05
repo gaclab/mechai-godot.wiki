@@ -1,8 +1,128 @@
 # Coding Style Guide
 
-A style guide for you to write a code for the project.  
+A style guide for you to write a code for the project. This coding style is mainly taken from [GDScript coding style](https://docs.godotengine.org/en/stable/tutorials/scripting/gdscript/gdscript_styleguide.html). Our goals are **conciseness**, **readability** and **simplicity**.  
 
-Our goals are **conciseness**, **readability** and **simplicity**.  
+## Formatting 
+### Indentation
+- Generally, each indent level should be one greater than the block containing it. 
+- Use tab instead of four spaces. 
+- Use 2 indent levels to distinguish continuation lines from regular code blocks, except arrays, dictionaries, enums. 
+
+***Good***
+```GDScript
+for i in range(10):
+    print("hello") 
+
+effect.interpolate_property(sprite, "transform/scale",
+        sprite.get_scale(), Vector2(2.0, 2.0), 0.3,
+        Tween.TRANS_QUAD, Tween.EASE_OUT)
+
+var party = [
+    "Godot",
+    "Godette"
+]
+
+var character_dict = {
+    "Name": "Bob",
+    "Age": 27
+}
+
+enum Tiles {
+    TILE_BRICK,
+    TILE_FLOOR
+}
+``` 
+
+***Bad***
+```GDScript
+for i in range(10):
+   print("hello")     // < 3 spaces
+
+for i in range(10):
+       print("hello")     //< 2 tabs
+
+effect.interpolate_property(sprite, "transform/scale",
+    sprite.get_scale(), Vector2(2.0, 2.0), 0.3,    // 1 tab
+            Tween.TRANS_QUAD, Tween.EASE_OUT)    // 3 tabs
+
+var party = [
+        "Godot",
+        "Godette"
+]
+
+var character_dict = {
+        "Name": "Bob",
+        "Age": 27
+}
+
+enum Tiles {
+        TILE_BRICK,
+        TILE_FLOOR
+}
+``` 
+
+### Trailing comma
+- Do not use trailing comma on the last element of array, dictionaries, and enums. It will give the sense of where the last element is. 
+- This is applied for both multi-lines and single line element.
+
+
+***Good***
+```GDScript
+enum Tiles {
+    TILE_BRICK,
+    TILE_FLOOR
+}
+
+enum Tiles { TILE_BRICK, TILE_FLOOR }
+
+```
+
+***Bad***
+```GDScript
+enum Tiles {
+    TILE_BRICK,
+    TILE_FLOOR,
+}
+
+enum Tiles { TILE_BRICK, TILE_FLOOR, }
+```
+
+### Line Length 
+- Keep individual lines of code under 80 characters. This helps to read the code on small displays and with two scripts opened side-by-side in an external text editor. 
+- Never combine multiple statements on a single line, except for ternary operators. 
+
+***Good***
+```GDScript
+if position.x > width:
+    position.x = 0
+
+if flag:
+    print("flagged")
+
+next_state = "idle" if is_on_floor() else "fall"    \\ Ternary condition
+```
+
+***Bad***
+```GDScript
+if position.x > width: position.x = 0
+
+if flag: print("flagged")
+```
+Use 2 indent levels for continued lines. Parenthesis "()" could be used. 
+When wrapping multi-lines conditional statement, the `and` & `or` operator should be placed at the end of line. 
+
+***Good***
+```GDScript
+
+```
+
+***Bad***
+```GDScript
+
+```
+
+
+
 
 ## Table of Contents
 
