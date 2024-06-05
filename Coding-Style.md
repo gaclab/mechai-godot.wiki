@@ -87,9 +87,13 @@ enum Tiles {
 enum Tiles { TILE_BRICK, TILE_FLOOR, }
 ```
 
-### Line Length 
+### Multi-lines statements
 - Keep individual lines of code under 80 characters. This helps to read the code on small displays and with two scripts opened side-by-side in an external text editor. 
 - Never combine multiple statements on a single line, except for ternary operators. 
+- Use 2 indent levels for continued lines. Parenthesis `()` could be used. 
+- Avoid parentheses in expressions and conditional statements unless necessary for order of operations or wrapping over multiple lines.
+- When wrapping multi-lines conditional statement, the `and` & `or` operator should be placed at the end of line. 
+
 
 ***Good***
 ```GDScript
@@ -99,7 +103,24 @@ if position.x > width:
 if flag:
     print("flagged")
 
-next_state = "idle" if is_on_floor() else "fall"    \\ Ternary condition
+next_state = "idle" if is_on_floor() else "fall"
+
+var angle_degrees = 135
+var quadrant = (
+        "northeast" if angle_degrees <= 90
+        else "southeast" if angle_degrees <= 180
+        else "northwest"
+)
+
+var position = Vector2(250, 350)
+if (
+        position.x > 200 and position.x < 400 and 
+        position.y > 300 and position.y < 400
+):
+        pass
+
+if is_colliding():
+        queue_free()
 ```
 
 ***Bad***
@@ -107,10 +128,102 @@ next_state = "idle" if is_on_floor() else "fall"    \\ Ternary condition
 if position.x > width: position.x = 0
 
 if flag: print("flagged")
-```
-Use 2 indent levels for continued lines. Parenthesis "()" could be used. 
-When wrapping multi-lines conditional statement, the `and` & `or` operator should be placed at the end of line. 
 
+var angle_degrees = 135
+var quadrant = "northeast" if angle_degrees <= 90 else "southeast" if angle_degrees <= 180 else "northwest"
+
+var position = Vector2(250, 350)
+if (position.x > 200 and position.x < 400 
+       and position.y > 300 and position.y < 400
+): pass
+
+if (is_colliding()):
+        queue_free()
+```
+
+### Boolean Operators 
+- Prefer the plain English versions of boolean operators, as they are the most accessible. 
+- Use `and` instead of `&&`.
+- Use `or` instead of `||`.
+- Use `not` instead of `!`.
+- Use parentheses around boolean operators to clear any ambiguity.
+
+***Good***
+```GDScript
+if (foo and bar) or not baz:
+        print("condition is true")
+```
+
+***Bad***
+```GDScript
+if foo && bar || !baz:
+        print("condition is true")
+```
+
+### Comments
+- Regular comments (#) and documentation comments (##) should start with a space, but not code that you comment out. 
+- Region comments is used to cluster the codes according to their functionalities. The comments (#region/ #endregion) must follow that precise syntax, so they should not start with a space.
+- Using a space for regular and documentation comments helps differentiate text comments from disabled code.
+- Ctrl + K to toggle commenting of selected code. 
+
+***Good***
+```GDScript
+# This is a comment.
+#print("This is disabled code")
+```
+
+***Bad***
+```GDScript
+#This is a comment.
+# print("This is disabled code")
+```
+
+### Whitespace 
+- Always use one space around operators and after commas. Also, avoid extra spaces in dictionary references and function calls.
+- If possible, use space to align expressions vertically. 
+ 
+***Good***
+```GDScript
+position.x = 5
+position.y = target_position.y + 10
+dict["key"] = 5
+my_array    = [4, 5, 6]
+print("foo")
+```
+
+***Bad***
+```GDScript
+position.x=5
+position.y = mpos.y+10
+dict ["key"] = 5
+myarray = [4,5,6]
+print ("foo")
+```
+### Numbers 
+- Don't omit the leading or trailing zero in floating-point numbers. 
+- Use lowercase for letters in hexadecimal numbers, as their lower height makes the number easier to read.
+- DO not use GDScript's underscores literals to numbers. 
+
+***Good***
+```GDScript
+var float_number = 0.234
+var other_float_number = 13.0
+var hex_number = 0xfb8c0b
+var small_number = 12345
+```
+
+***Bad***
+```GDScript
+var float_number = .234
+var other_float_number = 13.
+var hex_number = 0xFB8C0B
+var small_number = 12_345
+```
+
+
+
+
+--------------
 ***Good***
 ```GDScript
 
@@ -120,354 +233,3 @@ When wrapping multi-lines conditional statement, the `and` & `or` operator shoul
 ```GDScript
 
 ```
-
-
-
-
-## Table of Contents
-
-- [Nomenclature](#nomenclature)
-  + [Namespaces](#namespaces)
-  + [Classes & Interfaces](#classes--interfaces)
-  + [Methods](#methods)
-  + [Fields](#fields)
-  + [Parameters](#parameters--parameters)
-  + [Delegates](#delegates--delegates)
-  + [Events](#events--events)
-  + [Misc](#misc)
-- [Declarations](#declarations)
-  + [Access Level Modifiers](#access-level-modifiers)
-  + [Fields & Variables](#fields--variables)
-  + [Classes](#classes)
-  + [Interfaces](#interfaces)
-- [Spacing](#spacing)
-  + [Indentation](#indentation)
-  + [Line Length](#line-length)
-  + [Vertical Spacing](#vertical-spacing)
-- [Brace Style](#brace-style)
-- [Switch Statements](#switch-statements)
-- [Language](#language)
-- [Copyright Statement](#copyright-statement)
-- [Smiley Face](#smiley-face)
-- [Credit](#credits)
-
-
-## Nomenclature
-
-On the whole, naming should follow GDScript standards. First rule in this coding style: please, name things in English.
-
-### Namespaces
-
-Namespaces are all **PascalCase**, multiple words concatenated together, without hyphens ( - ) or underscores ( \_ ). The exception to this rule are acronyms like GUI or HUD, which can be uppercase:
-
-**AVOID**:
-
-```csharp
-com.pandonga.vrgame.UI.timer
-```
-
-**PREFER**:
-
-```csharp
-Pandonga.VRGame.UI.Timer
-```
-
-### Classes & Interfaces
-
-Classes and interfaces are written in **PascalCase**. For example `MannaSlider`.
-
-### Methods
-
-Methods are written in **PascalCase**. For example `MethodName()`. 
-
-### Fields
-
-All non-static fields are written **camelCase**. Per Unity convention, this includes **public fields** as well. Except for private. 
-
-For example:
-
-```csharp
-public class MyClass {
-    public int publicField;
-    int packagePrivate;
-    private int _myPrivate;
-    protected int myProtected;
-}
-```
-
-**AVOID:**
-
-```csharp
-private int myPrivateVariable
-```
-
-**PREFER:**
-
-```csharp
-private int _myPrivateVariable
-```
-
-Static fields are the exception and should be written in **PascalCase**:
-
-```csharp
-public static int TheAnswer = 42;
-```
-### Properties
-
-All properties are written in **PascalCase**. For example:
-
-```csharp
-public int PageNumber {
-    get { return pageNumber; }
-    set { pageNumber = value; }
-}
-```
-
-### Parameters
-
-Parameters are written in **camelCase**.
-
-**AVOID:**
-
-```csharp
-void DoSomething(Vector3 Location)
-```
-
-**PREFER:**
-
-```csharp
-void DoSomething(Vector3 location)
-```
-
-Single character values are to be avoided except for temporary looping variables.
-
-### Actions
-
-Actions are written in **PascalCase**. For example:
-
-```csharp
-public event Action<int> ValueChanged;
-```
-
-### Misc
-
-In code, acronyms should be treated as words. For example:
-
-**AVOID:**
-
-```csharp
-XMLHTTPRequest
-String URL
-findPostByID
-```  
-
-**PREFER:**
-
-```csharp
-XmlHttpRequest
-String url
-findPostById
-```
-
-## Declarations
-
-### Access Level Modifiers
-
-Access level modifiers should be explicitly defined for classes, methods and member variables.
-
-### Fields & Variables
-
-Prefer single declaration per line.
-
-**AVOID:**
-
-```csharp
-string username, twitterHandle;
-```
-
-**PREFER:**
-
-```csharp
-string username;
-string twitterHandle;
-```
-
-### Classes
-
-Exactly one class per source file, although inner classes are encouraged where scoping appropriate.
-
-### Interfaces
-
-All interfaces should be prefaced with the letter **I**. 
-
-**AVOID:**
-
-```csharp
-MannaSlider
-```
-
-**PREFER:**
-
-```csharp
-IMannaSlider
-```
-
-## Spacing
-
-Spacing is absolutely important for an easy read. 
-
-**AVOID:**
-
-```csharp
-class  Manna;
-x = y+z;
-Damage = damageArray[i +1];
-```
-
-**PREFER:**
-
-```csharp
-class Manna;
-x = y + z;
-Damage = damageArray[i+1];
-```
-
-### Indentation
-
-Indentation should be done using tabs, not spaces.  
-
-### Line Length
-
-Lines should be no longer than **100** characters long.
-
-### Vertical Spacing
-
-There should be exactly one blank line between methods to aid in visual clarity 
-and organization. Whitespace within methods should separate functionality, but 
-having too many sections in a method often means you should refactor into
-several methods.
-
-
-## Brace Style
-
-All braces get their own line as it is a C# convention:
-
-**AVOID:**
-
-```csharp
-class MyClass
-{
-    void DoSomething()
-    {
-        if (someTest)
-        {
-          // ...
-        }
-        else
-        {
-          // ...
-        }
-    }
-}
-```
-
-**PREFER:**
-
-```csharp
-class MyClass {
-    void DoSomething() {
-        if (someTest) {
-          // ...
-        } else {
-          // ...
-        }
-    }
-}
-```
-
-Conditional statements are always required to be enclosed with braces,
-irrespective of the number of lines required.
-
-**AVOID:**
-
-```csharp
-if (someTest)
-    doSomething();  
-
-if (someTest) doSomethingElse();
-```
-
-**PREFER:**
-
-```csharp
-if (someTest) {
-    DoSomething();
-}  
-
-if (someTest){
-    DoSomethingElse();
-}
-```
-## Switch Statements
-
-Switch-statements come with `default` case by default. If the `default` case is never reached, be sure to remove it.
-
-**AVOID:**  
-  
-```csharp
-switch (variable) {
-    case 1:
-        break;
-    case 2:
-        break;
-    default:
-        break;
-}
-```
-
-**PREFER:**  
-  
-```csharp
-switch (variable) {
-    case 1:
-        break;
-    case 2:
-        break;
-}
-```
-
-## Language
-
-Use US English spelling.
-
-**AVOID:**
-
-```csharp
-string colour = "red";
-```
-
-**PREFER:**
-
-```csharp
-string color = "red";
-```
-
-The exception here is `MonoBehaviour` as that's what the class is actually called.
-
-## Copyright Statement
-
-
-    /*
-     * Copyright (c) Pandonga Creatives
-     * 
-     * Permission is hereby granted, free of charge, to any person obtaining a copy
-     * of this documentation files, to deal restriction, including without 
-     * limitation the rights to use, copy, modify, merge, publish, distribute, 
-     * sublicense, and/or sell copies of the Software, and to permit persons to 
-     * whom the Software is furnished to do so.
-     */
-
-## Credits
-
-This style guide is edited by [kertaskids](https://github.com/kertaskids) from [Ray Wenderlich](https://github.com/rwenderlich).
-
