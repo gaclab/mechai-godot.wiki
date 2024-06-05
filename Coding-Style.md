@@ -173,17 +173,18 @@ if foo && bar || !baz:
 - Region comments is used to cluster the codes according to their functionalities. The comments (#region/ #endregion) must follow that precise syntax, so they should not start with a space.
 - Using a space for regular and documentation comments helps differentiate text comments from disabled code.
 - Ctrl + K to toggle commenting of selected code. 
+- Use a tab or four spaces for inline comment. 
 
 ***Good***
 ```GDScript
 # This is a comment.
-#print("This is disabled code")
+#print("This is disabled code").   # This is also a comment. 
 ```
 
 ***Bad***
 ```GDScript
 #This is a comment.
-# print("This is disabled code")
+# print("This is disabled code") # This is also a bad comment. 
 ```
 
 ----
