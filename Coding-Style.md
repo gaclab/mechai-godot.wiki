@@ -178,7 +178,7 @@ if foo && bar || !baz:
 ***Good***
 ```GDScript
 # This is a comment.
-#print("This is disabled code").   # This is also a comment. 
+#print("This is disabled code")   # This is also a comment. 
 ```
 
 ***Bad***
