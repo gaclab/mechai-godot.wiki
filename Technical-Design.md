@@ -22,3 +22,30 @@ To start contributing on the MECH.AI development, please follow the following in
 3. Happy coding. :watermelon: 
 
 ----
+
+
+# Scene Flow
+
+![image](https://github.com/gaclab/mechai-godot/assets/7081534/3c528d70-5027-42d8-99f7-bfea126921c6)
+
+## 1. Splash Scene
+Show a logo of GACLab with a simple fade-in and fade-out animation. Showing the audiences the capabilities of our team members in GACLab. 
+
+## 2. Main Menu Scene 
+This is the central hub of all scenes. Players can choose various game modes and configure setups. 
+
+As for now, there is only 3 buttons:
+1. Tutorial 
+2. Multiplayer
+3. Exit
+
+## 3. Tutorial Scene 
+TBD
+
+## 4. Multiplayer Scene 
+TBD
+
+## 5. Battle Scene
+This is the most important scene in the game. 
+
+![image](https://github.com/gaclab/mechai-godot/assets/7081534/970db945-870f-47b2-bb03-b250b0f60bed)
