@@ -27,6 +27,7 @@ To start contributing on the MECH.AI development, please follow the following in
 # Scene Flow
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/3c528d70-5027-42d8-99f7-bfea126921c6)
+Figure 3. The flow summary of MECH.AI. 
 
 ## 1. Splash Scene
 Show a logo of GACLab with a simple fade-in and fade-out animation. Showing the audiences the capabilities of our team members in GACLab. 
@@ -40,12 +41,42 @@ As for now, there is only 3 buttons:
 3. Exit
 
 ## 3. Tutorial Scene 
-TBD
+This is a tutorial scene where player learn how to play the game. In the beginning of each section, players will be served a pop up dialogue that show an action and how it can be done and controlled. 
+- How to click a robot. 
+- How to deploy a robot to a tile. 
+- How to move a robot. 
+- How to do attack. 
+- Ending the turn. 
+- Waiting the turn. 
+- How to do skill attack. 
+- What can be obtain from the battle overview. 
+The tutorial requires preconfigured robots' stats. For examples, a robot with full energy to show action availability, a robot with a half HP to show that it can be damaged, and a robot with surrounding obstacle to show that obstacle can be destroyed. There is a back button to go back to main menu scene. 
 
 ## 4. Multiplayer Scene 
-TBD
+In this scene, there is only a `PvP (3x3)` button. It means, there is only player vs player mode as for now, and each player will be given a team of 3 mecha robots each. The default flow of the gameplay is shown in Figure 3. There is a back button to go back to main menu scene. 
+
 
 ## 5. Battle Scene
-This is the most important scene in the game. 
+This is the most important scene in the game. As shown by FIgure 4, the main flow of battle is consisted of: deployment, loop of battle turns (turn cycle), and a battle end. 
+
+### Deploy
+- Player 1 will deploy the robots in team 1 until all is done sequentially. Player choose a robot and where it will be placed.   
+- Then, Player 2 will have the turn to deploy the robot similarly to player 1. 
+- Once all robots from both teams are deployed, the battle's `deploy state` becomes `battle state`. 
+
+### Battle 
+- Round 1 start when the battle entered the `battle state`. In the first round, both player will not be able to do any attacking skill. 
+- The default maximum round on a battle is 30 rounds. 
+- In each round, the first team of first player will have the turn to play all three robots un-orderly, and the 30 seconds timer started. 
+- For each robot, `10 Energy Point` and `3 Action Points` are given as initial resources. As long as it has sufficient amount of energy, it can do any action once. Each action will consume `1 Action Point`, and player will automatically end a robot's turn if a robot's `Action Point` is 0 (robot is disabled and deem-highlighted). 
+- If both teams (both players) already finish their turn, the round is ended and start the new round. 
+- If the game reach 30 rounds or 3 robots from any players are destroyed, the battle end immediately. The game state becomes `battleend`. 
+- The possible states in battle `{ battle, team1turn, team2turn, endround, endbattle}`. 
+
+### Battle End 
+- The battle end is indicated by a state of battle `endbattle`. 
+- The battle overview screen will popped-up to show the summary of battle, such as the damage produced and taken from a robot, the remaining HP and EP, the number of killing of each robot, and the `survived or destroyed`status of each robot. 
+- There is an exit button to go back to main menu scene. 
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/970db945-870f-47b2-bb03-b250b0f60bed)
+Figure 4. The detailed flow in Battle scene. 
