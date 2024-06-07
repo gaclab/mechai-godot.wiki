@@ -8,6 +8,8 @@ To start contributing on the MECH.AI development, please follow the following in
 4. Learn the basic of [Godot](https://docs.godotengine.org/en/stable/getting_started/step_by_step/index.html). 
 5. You may need to read the Game Design document first on the wiki's home. 
 
+----
+
 ## Start Contributing 
 1. If you are new to Godot, after Godot installation, open the Godot engine. Press on the `Import` button and direct to your local, cloned repository. Then, press `Select this folder`.
 
@@ -18,3 +20,5 @@ To start contributing on the MECH.AI development, please follow the following in
 <img width="1266" alt="Start Contributing" src="https://github.com/gaclab/mechai-godot/assets/7081534/cbd95c98-b0e6-481b-ba88-691173357604">
 
 3. Happy coding. :watermelon: 
+
+----
