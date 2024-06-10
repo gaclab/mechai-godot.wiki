@@ -10,7 +10,7 @@ TBD
 
 # 3. Core Game Design 
 ## a. Environment
-The battle arena is made in a scene. The game space is a map with `n x n` sized grid. The grid is arranged rectangle pattern which contains cells. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile. 
+The battle arena is made in a scene. The game space is a map with `n x n` sized grid, defined as Battle Map. The grid is arranged rectangle pattern which contains cells, defined as Tile. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile. 
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/bff6fd82-37a5-4d59-af2b-21c5b892a4dc)
 
@@ -35,16 +35,23 @@ The status in a robot including:
 1. Basic Damage: the value of damage produced when basic attacking an enemy. 
 2. Skill Damage: the value of damage produced when skill attacking an enemy. 
 3. Energy: the amount to spend to do action. 
-4. Health: the amount to indicate robot's health.  
+4. Health: the amount to indicate robot's health. 
+5. Move Range: the distance of possible movement (tiles with "+" pattern). 
+6. Attack Range: the distance of possible attack (tiles with "+" pattern). 
+
+* Each action has `Action point` associated to the action where 1 means the action is available and 0 means already performed. Performed action cannot be performed again in the same turn or round.  
 
 ### Actions
 Each robot has two actions for now, and each needs energy to perform. Generally, each action can only be performed once in a robot's turn of play and it will get reset on the next round. 
-1. Move: the action is used to change the robot position from one tile to another. When the player want to move, blue highlights appear to the surrounding possible tiles to be moved onto. When the robot's move animation is played, blue line also appear to indicate the pathfinding. Robot need TBD energy to move. Diagonal movement is allowed. 
-2. Attack: the action is used to damage the enemy's robots, decreasing their robots' health. When the player want to attack, red highlights appear to the surrounding possible tiles where there are robots. When the attack action is performed, the attacking robot shows quick little explosion, and the targeted robot shows bigger explosion and health bar. Robots may also target the obstacle in an attempt to destroy the obstacle. 
-3. Skill: the action used to produce significant amount of damage with high cost of energy, compared to basic attack.
+1. Move: the action is used to change the robot position from one tile to another. When the player want to move, blue highlights appear to the surrounding possible tiles to be moved onto. When the robot's move animation is played, blue line also appear to indicate the pathfinding. Robot need TBD energy to move. Diagonal movement is not allowed. Each tile passed costs 1 energy point. 
+2. Attack: the action is used to damage the enemy's robots, decreasing their robots' health. When the player want to attack, red highlights appear to the surrounding possible tiles where there are robots. When the attack action is performed, the attacking robot shows quick little explosion, and the targeted robot shows bigger explosion and health bar. Robots may also target the obstacle in an attempt to destroy the obstacle. There is no friendly attack. 
+3. Skill: the action used to produce significant amount of damage with high cost of energy, compared to basic attack. 
+
+* Robot may also do nothing (idle) to get more energy regeneration in the next round. 
+* 
 
 ### Energy Usage 
-The default initial energy on a robot is 10 Energy Point (EP). 
+The default initial energy on a robot is 10 Energy Point (EP). Please note that each tile passed by Move action costs 1 energy. 
 
 | Action | Energy Cost |
 | --- | --- |
@@ -52,18 +59,21 @@ The default initial energy on a robot is 10 Energy Point (EP).
 | Attack | 3 |
 | Skill | 5 |
 
+### Regeneration
+The energy regeneration is performed in the beginning of each round. All robots get 2 energy points, and get 4 energy if the robot did not perform any action in the previous round. 
+
 ### Equipment
 TBD
 
 ## d. Highlight
-Highlight is a sub-module of our UI to indicate the possible tiles for doing some actions. A highlight has a specific range, and colours (white for movement, red for attack, purple for skill). There are two type of highlight: 
+Highlight is a sub-module of our UI to indicate the possible tiles for doing some actions. A highlight has a specific range, and colours (white for movement, red for attack, purple for skill). The default shape of highlight is "+", meaning the range only covers for vertically and horizontally 1 distance, not diagonally. There are two type of highlight: 
 1. Movement Highlight: blue-coloured highlight to indicate all possible passable tiles. 
 2. Attack & Skill Highlight: red-coloured highlight to indicate all possible target around.  
 
 | Action | Range |
 | --- | --- |
-| Move | 5 |
-| Attack | 3 |
+| Move | 2 |
+| Attack | 2 |
 | Skill | 1 |
 
 # 4. Gameplay 
@@ -76,21 +86,23 @@ There is one game mode as for now, player vs player (PVP). The flow summary of g
 
 3. Battle: This is the main loop of the gameplay, where two teams are given a turn to play all of their robots as long as they have energies and play time. So, each player turn a player can play move and attack action for each robot, or just idle to regain energy. Player can choose robot and robots' action non-sequential order, as long as the 30s timer is not done. Exception: in round 1, players cannot attack. 
 
-4. End of Match: in the end of the match, the winner is announced and the robots' stats are shown to inform player of game play data. 
+4. End of Match: in the end of the match, the winner is announced and the robots' stats are shown to inform player of game play data. Winning conditions: 
+- Team that destroys all opponent's robots. 
+- Team with greater total Sum of HP when all 30 rounds are passed. 
 
 # 5. Game States 
 There are three level of states in MECH.AI: 
 1. Game States: states to handle game scenes flow. 
 2. Battle States: states to handle a battle flow. 
-3. Robot States: states in a robot for core battle flow. 
+3. Robot States: states in a robot for core battle flow. (This can even be more separated as Robot state and Action state)
 
 Examples of robot states: 
 
 ```GDScript
 State {
-    deploy, turn, 
-    waitturn, endturn, 
-    attack, skill, 
-    move, idle 
+    DEPLOY, TURN 
+    WAITTURN, ENDTURN 
+    ATTACK, SKILL 
+    MOVE, IDLE 
 }
 ```
