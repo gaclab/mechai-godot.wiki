@@ -9,8 +9,8 @@ Engine: Godot.
 TBD
 
 # 3. Core Game Design 
-## a. World 
-The world is made in a scene. The game space is a map with `n x n` sized grid. The grid is arranged rectangle pattern which contains cells. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile. 
+## a. Environment
+The battle arena is made in a scene. The game space is a map with `n x n` sized grid. The grid is arranged rectangle pattern which contains cells. As a default, the map is `10 x 10` grid, means 10 cells horizontally (column) times 10 cells vertically (rows). The starting cell (0,0) is on the top left. An implementation of a cell in the actual scene is called a tile. 
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/bff6fd82-37a5-4d59-af2b-21c5b892a4dc)
 
@@ -74,7 +74,7 @@ There is one game mode as for now, player vs player (PVP). The flow summary of g
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/2066199a-710b-4131-b6c6-afa4b80321d3)
 
-3. Battle: This is the main loop of the gameplay, where two teams are given a turn to play all of their robots as long as they have energies and play time. So, each player turn a player can play move and attack action for each robot, or just idle to regain energy. Player can choose robot and robots' action non-sequential order, as long as the 30s timer is not done. 
+3. Battle: This is the main loop of the gameplay, where two teams are given a turn to play all of their robots as long as they have energies and play time. So, each player turn a player can play move and attack action for each robot, or just idle to regain energy. Player can choose robot and robots' action non-sequential order, as long as the 30s timer is not done. Exception: in round 1, players cannot attack. 
 
 4. End of Match: in the end of the match, the winner is announced and the robots' stats are shown to inform player of game play data. 
 
@@ -84,12 +84,13 @@ There are three level of states in MECH.AI:
 2. Battle States: states to handle a battle flow. 
 3. Robot States: states in a robot for core battle flow. 
 
-An example of robot state: 
+Examples of robot states: 
 
 ```GDScript
 State {
-    deploy, turn, waitturn, 
-    endturn, attack, skill, 
+    deploy, turn, 
+    waitturn, endturn, 
+    attack, skill, 
     move, idle 
 }
 ```
