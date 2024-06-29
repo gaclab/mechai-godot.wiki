@@ -80,3 +80,47 @@ This is the most important scene in the game. As shown by FIgure 4, the main flo
 
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/970db945-870f-47b2-bb03-b250b0f60bed)
 Figure 4. The detailed flow in Battle scene. 
+
+----
+
+
+# Live Commands Specification
+
+Live command is a feature of UI in MECH.AI where player interact with the game using command instead of UI buttons. The ultimate purpose is to  spread the concept of programming and familiarised it to the young generations. Therefore, they will be familiar with the concept of writing a program. 
+
+## Command Structure
+In this current version of MECH.AI (stage 2 of development), we implement the commands with the third-person perspective, not the typical object-oriented programming perspective. The following is the example of a command structure: 
+
+```GDSCript
+command(i,x,y)
+```
+- The `command` is written in lowercase and always followed by `()`. 
+- The example parameters: `i` is the index of or an object, it could be robot index or other objects; `x` and `y` are the target coordinate the object `i` will be taken an action into. 
+
+### Validation
+TBD
+
+## Command Categories
+There are categories of commands: 
+1. Battle commands: commands related to actions and activities in a battle.  
+2. Status commands: commands related to checking the status of the battle's environments. 
+3. Terminal commands: commands related to generic terminal activities.  
+
+Battle Commands: 
+1. `move(i,x,y)`: Move robot `i` to the target tile `x,y`. 
+2. `attack(i,x,y)`: Attack with robot `i` to the target tile `x,y`.
+3. `skillattack(i,x,y)`: Special attack with robot `i` to the target tile `x,y`.
+4. `endturn()`: End the turn of the team. 
+
+Status Commands: 
+1. `teamstatus(i)`: Check the status of a team `i`. 
+2. `robotstatus(i) | robotstatus(x,y)`: Check the properties' status of a specific robot `i` or robot in `x,y`.
+3. `robotactionstatus(i) | robotactionstatus(x,y)`: Check the actions' status of a specific robot `i` or robot in `x,y`. 
+4. `tilestatus(x,y)`: Check the status of a tile `x,y`. 
+5. `highlight(a,i) | highlight(a,x,y)`: Create a highlight of action `a` from the object `i`'s position or tile `x,y`.
+6. `checkstatus(x,y)`: General function to check anything in tile `x,y`. 
+
+Terminal Commands: 
+1. `clear()`: Clear all previously rendered information in terminal and in scene. 
+2. `~ button`: Open the command terminal.  
+3. `esc button`: Close the command terminal. 
