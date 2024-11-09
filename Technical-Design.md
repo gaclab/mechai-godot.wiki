@@ -29,6 +29,11 @@ To start contributing on the MECH.AI development, please follow the following in
 ![image](https://github.com/gaclab/mechai-godot/assets/7081534/3c528d70-5027-42d8-99f7-bfea126921c6)
 Figure 3. The flow summary of MECH.AI. 
 
+**Please note that we use:**
+1. 1600x900 as default resolution.
+2. 800x480 as default pop up window size. Alternatively, we can use 640x480 or 854x480, and 400x300 as the minimum size of the pop up window.
+Ref: https://jvm-gaming.org/t/favorite-window-size/40753/11 
+
 ## 1. Splash Scene
 Show a logo of GACLab with a simple fade-in and fade-out animation. Showing the audiences the capabilities of our team members in GACLab. 
 
