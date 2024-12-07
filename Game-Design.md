@@ -114,9 +114,10 @@ This subchapter discusses about the inventory system.
 
 ## 1. Equipments 
 1. Helmet ()
-2. Body Armour () 
-3. Weapon ()
+2. Body Armour (Short(Block: 2), Launcher(1), Sniper(0)) 
+3. Weapon (Short(Dmg: 3, Range: 2, Square, Stamina: 1), Launcher(2, 4, Diamond, 1), Sniper(1, 6, Cross, 1))
 
 ## 2. Consumables 
-1. Repair 
-2. Damage Buff 
+1. Repair (5 HP)
+2. Damage Buff (1 Dmg x3 turns)
+3. Defense Buff (1 Block x3 turns)
