@@ -106,3 +106,17 @@ State {
     MOVE, IDLE 
 }
 ```
+
+# 6. Inventory System 
+This subchapter discusses about the inventory system. 
+1. Player has an inventory system that stores all equipments and consumables for all robots (on the pre-battle phases/ scene). Before the battle/ gameplay scene, player must decide which equipments need to used by robots. The equipments cannot be changed during the battle. 
+2. Each robot has its own backpack (smaller inventory system) which the robot can carry consumables. Max items can be carried are 3 consumables. 
+
+## 1. Equipments 
+1. Helmet ()
+2. Body Armour () 
+3. Weapon ()
+
+## 2. Consumables 
+1. Repair 
+2. Damage Buff 
